@@ -1,1 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Boutique & Mes Créations — Impératrice Tarot & Reiki en Fleur</title>
+  <style>
+    :root {
+      --bg-ivory: #fdfaf5;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --rose-primary: #b45d6e;
+      --rose-dark: #944353;
+      --rose-soft: rgba(249, 235, 238, 0.92);
+      --gold-accent: #c8963e;
+      --gold-light: #fbf3e4;
+      --text-brown: #3b2824;
+      --text-muted: #6e5854;
+      --border-soft: #eddcc9;
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(148, 67, 83, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-ivory);
+      background-image: url('fond.png');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-brown);
+      line-height: 1.6;
+    }
+
+    /* En-tête translucide qui laisse voir tes fleurs de cerisier en haut */
+    header {
+      background: linear-gradient(180deg, rgba(255, 252, 248, 0.72) 0%, rgba(253, 245, 238, 0.85) 100%);
+      backdrop-filter: blur(4px);
+      color: var(--text-brown);
+      text-align: center;
+      padding: 50px 20px 52px;
+      border-bottom: 2px solid var(--gold-accent);
+    }
+
+    header img.logo {
+      max-width: 135px;
+      height: auto;
+      margin-bottom: 16px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-accent);
+      background: #fff;
+      padding: 4px;
+      box-shadow: 0 6px 18px rgba(180, 93, 110, 0.18);
+    }
+
+    header h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--text-brown);
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0 auto 24px;
+      font-size: 1.08rem;
+      color: var(--text-brown);
+      font-weight: 500;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .nav-pills a {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--rose-dark);
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1.5px solid var(--gold-accent);
+      box-shadow: 0 3px 10px rgba(200, 150, 62, 0.12);
+      transition: all 0.2s ease;
+    }
+
+    .nav-pills a:hover {
+      background: var(--rose-primary);
+      color: #ffffff;
+      border-color: var(--rose-primary);
+    }
+
+    /* Conteneur principal */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 46px 20px 64px;
+    }
+
+    section {
+      margin-bottom: 64px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 34px;
+      background: rgba(255, 253, 250, 0.82);
+      backdrop-filter: blur(4px);
+      padding: 20px 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(200, 150, 62, 0.35);
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 5px 16px;
+      border-radius: 50px;
+      border: 1px solid #e7c2ca;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 1.8rem;
+      color: var(--text-brown);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.02rem;
+    }
+
+    /* Grille de cartes */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 34px rgba(180, 93, 110, 0.18);
+      border-color: var(--gold-accent);
+    }
+
+    .card-img-link {
+      display: block;
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: #f9f1e7;
+    }
+
+    .card-img-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-img-link img {
+      transform: scale(1.04);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--rose-primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 50px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+
+    .card-tag.gold {
+      background: var(--gold-accent);
+      color: #ffffff;
+    }
+
+    .price-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(59, 40, 36, 0.88);
+      color: #fbe5b8;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 50px;
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-body h3 {
+      font-size: 1.26rem;
+      color: var(--text-brown);
+      margin-bottom: 10px;
+    }
+
+    .card-body h3 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card-body h3 a:hover {
+      color: var(--rose-primary);
+    }
+
+    .card-body p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .bonus-box {
+      background: var(--gold-light);
+      border-left: 3px solid var(--gold-accent);
+      padding: 10px 12px;
+      font-size: 0.87rem;
+      color: #6b4c14;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background: linear-gradient(135deg, var(--rose-primary) 0%, var(--rose-dark) 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 50px;
+      font-size: 0.98rem;
+      box-shadow: 0 4px 12px rgba(180, 93, 110, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(180, 93, 110, 0.35);
+    }
+
+    .btn.gold-btn {
+      background: linear-gradient(135deg, #d4a348 0%, #b88328 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(200, 150, 62, 0.28);
+    }
+
+    .btn.soon-btn {
+      background: #efe6de;
+      color: #87736e;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      background: rgba(245, 230, 216, 0.92);
+      backdrop-filter: blur(4px);
+      color: var(--text-brown);
+      border-top: 2px solid var(--gold-accent);
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      color: var(--rose-dark);
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      header h1 {
+        font-size: 1.65rem;
+      }
+      body {
+        background-attachment: scroll;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EN-TÊTE -->
+  <header>
+    <a href="https://imperatricetarot.com">
+      <img src="https://cloudfront.net" alt="Logo Impératrice Tarot" class="logo">
+    </a>
+    <h1>Tout l'univers d'Impératrice Tarot & Reiki en Fleur 🌸</h1>
+    <p>Formations complètes en BD et vidéos, jeux à imprimer, livre numérique ou applications interactives : retrouve ici toutes mes créations pour explorer les cartes et ta boussole intérieure avec douceur.</p>
+    <nav class="nav-pills">
+      <a href="#formations-completes">🎓 Formations Complètes</a>
+      <a href="#petits-prix">✨ Petits Prix, Livre & Imprimables</a>
+      <a href="#applications">📱 Applications Autonomes</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- SECTION 1 : FORMATIONS COMPLÈTES -->
+    <section id="formations-completes">
+      <div class="section-header">
+        <span class="section-badge">Section 1 • Apprendre pas à pas</span>
+        <h2>Les Formations Complètes</h2>
+        <p>Des accompagnements structurés pour maîtriser l'interprétation sans apprendre par cœur, avec 1 an d'accès à l'application d'exercices inclus.</p>
+      </div>
+
+      <div class="grid">
+        <!-- Produit 1 : Tarot Vivant -->
+        <article class="card">
+          <a href="https://imperatricetarot.comtarotsvivants-vente" target="_blank" rel="noopener" class="card-img-link">
+            <span class="card-tag gold">⭐ Formation Phare</span>
+            <span class="price-pill">49 €</span>
+            <img src="https://cloudfront.net" alt="Les Tarots de Marseille simples et vivants">
+          </a>
+          <div class="card-body">
+            <h3><a href="https://imperatricetarot.comtarotsvivants-vente" target="_blank" rel="noopener">Les Tarots de Marseille, simples et vivants</a></h3>
+            <p>Les 22 arcanes majeurs expliqués autrement à travers <strong>22 BD animées</strong>, des mises en situation concrètes et des fiches mémo imprimables.</p>
+            <div class="bonus-box">🎁 Inclus : 1 an d'accès à l'appli d'exercices + ateliers collectifs en direct !</div>
 
